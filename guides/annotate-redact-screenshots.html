@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>How to Annotate and Redact Screenshots Safely | SnapPress</title>
+  <meta name="description" content="Add arrows, text, boxes and highlights to screenshots, then cover sensitive details with opaque redactions and review the flattened export.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles/public-docs.css">
+  <link rel="stylesheet" href="../styles/guides.css">
+  <link rel="canonical" href="https://sarveshrasal.github.io/snappress-beta/guides/annotate-redact-screenshots.html">
+  <meta property="og:url" content="https://sarveshrasal.github.io/snappress-beta/guides/annotate-redact-screenshots.html">
+  <meta property="og:image" content="https://sarveshrasal.github.io/snappress-beta/assets/share-card.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SnapPress">
+  <meta property="og:title" content="How to Annotate and Redact Screenshots Safely | SnapPress">
+  <meta property="og:description" content="Add arrows, text, boxes and highlights to screenshots, then cover sensitive details with opaque redactions and review the flattened export.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SnapPress screenshot editor with a styled illustrative dashboard">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Annotate and Redact Screenshots Safely | SnapPress">
+  <meta name="twitter:description" content="Add arrows, text, boxes and highlights to screenshots, then cover sensitive details with opaque redactions and review the flattened export.">
+  <meta name="twitter:image" content="https://sarveshrasal.github.io/snappress-beta/assets/share-card.png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../"><img src="../assets/favicon.svg" width="34" height="34" alt=""><span>SnapPress</span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="./">Guides</a><a href="../help.html">Help</a><a href="../privacy.html">Privacy</a><a class="primary-link" href="../studio/">Open studio <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </header>
+  <main class="doc-shell guide-shell" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><a href="./">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Annotate and redact a screenshot</span></nav>
+    <div class="doc-intro"><h1>Annotate and redact a screenshot</h1><p class="intro-text">Add arrows, text, boxes and highlights to screenshots, then cover sensitive details with opaque redactions and review the flattened export.</p></div>
+    <div class="doc-layout"><nav class="contents" aria-label="On this page"><p class="contents-title">On this page</p><ul><li><a href="#step-1">Make the screenshot useful</a></li>
+<li><a href="#step-2">Cover sensitive information</a></li>
+<li><a href="#step-3">Check the exported file</a></li></ul></nav>
+    <article class="doc-article">
+<section class="doc-section" id="step-1"><h2>Make the screenshot useful</h2><p>Annotations help a reader understand a screen without guessing where to look. For a support ticket, point to the error message and label the steps. For a how-to guide, use a box or arrow to identify the button the reader should select.</p><ol><li>Open <a href="../studio/">SnapPress</a>, import the screenshot and enter <strong>Beautify</strong>.</li><li>Use Crop to remove unrelated edges, if that does not hide necessary context.</li><li>Use Box, Arrow, Text or Highlight to direct attention. Add a short label when an arrow alone is ambiguous.</li><li>Use Select / edit to adjust or remove existing marks. Avoid putting labels over the controls you are explaining.</li></ol><p>Keep annotations consistent. A single accent color for instructions and a separate color for warnings make a sequence easier to follow.</p></section>
+<section class="doc-section" id="step-2"><h2>Cover sensitive information</h2><p>Look for names, email addresses, account numbers, browser tabs, notifications, private messages, credentials and confidential project names. Use the opaque <strong>Redact</strong> mark over sensitive pixels or crop them away when appropriate. Cover the whole item, including nearby fragments that might identify it.</p><div class="callout warning"><strong>Blur, highlight and hidden layers are not substitutes for redaction.</strong><p>Do not rely on a visual effect, an editable overlay or a saved project's layer visibility to keep original pixels private. Review any duplicated, enlarged or magnified views of the source as well.</p></div><p>For material that must never leave a secure environment, use your organization's approved redaction workflow and avoid sharing the original or editable project. SnapPress runs its editing locally, but a local file can still contain private content.</p></section>
+<section class="doc-section" id="step-3"><h2>Check the exported file</h2><ol><li>Export a flattened PNG or another appropriate raster format instead of sending the <code>.snappress</code> editable project.</li><li>Open the actual exported image, zoom in, and confirm every sensitive area is fully covered or absent.</li><li>Review the image as a recipient would see it: any duplicate views, magnified sections, crop boundaries and reflected content.</li><li>Share only the reviewed image. Keep the editable project and original captures private.</li></ol><p>See the <a href="../privacy.html">privacy notice</a> for details about local editing, browser storage and editable source files. Redaction is a separate review task from making an image attractive.</p></section>
+      <section class="doc-section guide-cta"><h2>Try the workflow</h2><p>Open SnapPress to work on your own image or start with a sample. Free public beta; editing happens in your browser.</p><a href="../studio/" class="primary-link">Open SnapPress</a></section>
+      <section class="doc-section"><h2>More screenshot guides</h2><ul><li><a href="./beautify-screenshots.html">How to beautify screenshots online</a></li><li><a href="./product-screenshots.html">Create product screenshots for a launch</a></li><li><a href="./resize-compress-screenshots.html">Resize and compress screenshots for the web</a></li></ul></section>
+    </article></div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><p>SnapPress · Free public beta</p><nav class="footer-nav" aria-label="Footer navigation"><a href="../">Home</a><a href="./">Guides</a><a href="../help.html">Help</a><a href="../privacy.html">Privacy</a><a href="../release-notes.html">Release notes</a><a href="https://buymeacoffee.com/sarveshrasal" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></nav></div></footer>
+</body>
+</html>

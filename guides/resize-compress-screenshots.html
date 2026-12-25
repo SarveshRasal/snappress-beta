@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Resize and Compress Screenshots Online | SnapPress</title>
+  <meta name="description" content="Choose the right screenshot dimensions and file format, compare compressed output quality, and export smaller screenshots locally with SnapPress.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles/public-docs.css">
+  <link rel="stylesheet" href="../styles/guides.css">
+  <link rel="canonical" href="https://sarveshrasal.github.io/snappress-beta/guides/resize-compress-screenshots.html">
+  <meta property="og:url" content="https://sarveshrasal.github.io/snappress-beta/guides/resize-compress-screenshots.html">
+  <meta property="og:image" content="https://sarveshrasal.github.io/snappress-beta/assets/share-card.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SnapPress">
+  <meta property="og:title" content="Resize and Compress Screenshots Online | SnapPress">
+  <meta property="og:description" content="Choose the right screenshot dimensions and file format, compare compressed output quality, and export smaller screenshots locally with SnapPress.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SnapPress screenshot editor with a styled illustrative dashboard">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Resize and Compress Screenshots Online | SnapPress">
+  <meta name="twitter:description" content="Choose the right screenshot dimensions and file format, compare compressed output quality, and export smaller screenshots locally with SnapPress.">
+  <meta name="twitter:image" content="https://sarveshrasal.github.io/snappress-beta/assets/share-card.png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../"><img src="../assets/favicon.svg" width="34" height="34" alt=""><span>SnapPress</span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="./">Guides</a><a href="../help.html">Help</a><a href="../privacy.html">Privacy</a><a class="primary-link" href="../studio/">Open studio <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </header>
+  <main class="doc-shell guide-shell" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><a href="./">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Resize and compress screenshots for the web</span></nav>
+    <div class="doc-intro"><h1>Resize and compress screenshots for the web</h1><p class="intro-text">Choose the right screenshot dimensions and file format, compare compressed output quality, and export smaller screenshots locally with SnapPress.</p></div>
+    <div class="doc-layout"><nav class="contents" aria-label="On this page"><p class="contents-title">On this page</p><ul><li><a href="#step-1">Set dimensions for the destination</a></li>
+<li><a href="#step-2">Choose the output format</a></li>
+<li><a href="#step-3">Balance image quality and file size</a></li></ul></nav>
+    <article class="doc-article">
+<section class="doc-section" id="step-1"><h2>Set dimensions for the destination</h2><p>Reducing an image's pixel dimensions often improves file size more than forcing a very low quality setting. Start with the size the reader actually needs. An image displayed around 800 pixels wide might benefit from a 1600-pixel export for high-density displays, but a large 4K capture is rarely needed for a small web preview.</p><p>Open <a href="../studio/">SnapPress</a>, import an image and choose <strong>Optimize</strong>. Set the resize dimensions and maintain the aspect ratio unless distortion is intentional. Inspect the preview and avoid reducing dense interface labels until they become unreadable.</p></section>
+<section class="doc-section" id="step-2"><h2>Choose the output format</h2><dl class="terms"><dt>PNG</dt><dd>Lossless and supports transparency. Good for sharp UI text, diagrams or screenshots with small flat-color regions.</dd><dt>JPEG</dt><dd>Lossy and does not preserve transparency. Often useful for photo-heavy images, but small text may show artifacts.</dd><dt>WebP</dt><dd>A compressed alternative when your browser can encode it and your destination accepts it. Compare the result with PNG.</dd><dt>AVIF</dt><dd>Worth comparing when your browser supports AVIF encoding and the receiving platform accepts it. Support and output results vary.</dd></dl><p>SnapPress checks browser encoding support and reports the actual output format if it needs a fallback. Check the final filename and image rather than assuming a requested format was used.</p></section>
+<section class="doc-section" id="step-3"><h2>Balance image quality and file size</h2><ol><li>Choose a format and adjust dimensions first.</li><li>For lossy formats, compare quality settings using the preview. Inspect fine text, borders and gradients.</li><li>Use a size target if your destination has a file upload limit. Targets are best effort; try another format, reduced dimensions or lower quality if the target cannot be reached.</li><li>Download the result and confirm its actual file size, format and legibility. If editing a queue, use Export all ZIP and inspect the individual outputs as needed.</li></ol><p>For a web page, give each image descriptive alternative text describing what the image conveys, set its displayed dimensions, and load below-the-fold images lazily when appropriate. A smaller image is useful only if readers can still understand it.</p><div class="callout"><strong>Keep the editable original.</strong><p>Repeated lossy recompression can degrade screenshots. Keep a source or project file and create new exports from it rather than repeatedly compressing an already-compressed derivative.</p></div></section>
+      <section class="doc-section guide-cta"><h2>Try the workflow</h2><p>Open SnapPress to work on your own image or start with a sample. Free public beta; editing happens in your browser.</p><a href="../studio/" class="primary-link">Open SnapPress</a></section>
+      <section class="doc-section"><h2>More screenshot guides</h2><ul><li><a href="./beautify-screenshots.html">How to beautify screenshots online</a></li><li><a href="./product-screenshots.html">Create product screenshots for a launch</a></li><li><a href="./annotate-redact-screenshots.html">Annotate and redact a screenshot</a></li></ul></section>
+    </article></div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><p>SnapPress · Free public beta</p><nav class="footer-nav" aria-label="Footer navigation"><a href="../">Home</a><a href="./">Guides</a><a href="../help.html">Help</a><a href="../privacy.html">Privacy</a><a href="../release-notes.html">Release notes</a><a href="https://buymeacoffee.com/sarveshrasal" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></nav></div></footer>
+</body>
+</html>
