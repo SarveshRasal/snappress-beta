@@ -110,3 +110,7 @@ textarea { display: block; width: 100%; min-height: 16rem; resize: vertical; fon
   .intro-text { font-size: 1.03rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+
+/* Voluntary support link, styled separately from the primary editor action. */
+.coffee-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 15px; background: #ffdd73; color: #42340d; border: 1px solid #edc956; border-radius: 10px; font-size: 14px; font-weight: 690; text-decoration: none; }
+.coffee-link:hover { background: #f8d260; color: #42340d; }

@@ -101,7 +101,7 @@ button{touch-action:manipulation}
   .topbar-center{grid-area:modes;min-width:0}
   .topbar-center .segmented{width:100%}
   .topbar-center .segmented-btn{flex:1}
-  .topbar-right .coffee-pill{display:none}
+  .topbar-right .coffee-pill{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;flex:none;padding:6px 8px}
   .topbar-right .privacy-badge{display:none}
   .stage{height:64dvh;min-height:400px;padding:8px}
   .stage-header{align-items:flex-start;flex-wrap:wrap;gap:3px}

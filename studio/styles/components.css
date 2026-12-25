@@ -168,7 +168,7 @@ kbd{font:10px var(--font-mono);padding:2px 4px;border:1px solid var(--border);bo
 .annotation-instructions{flex:0 0 auto;font-size:11px;color:var(--text-secondary);line-height:1.3;margin:0;padding:0 5px 3px}
 .is-locked{opacity:.65;pointer-events:none}
 .segmented-btn:disabled,.queue-select:disabled{cursor:not-allowed;opacity:.65}
-@media(max-width:360px){.brand span{display:none}.topbar-right .coffee-pill{display:none}}
+@media(max-width:360px){.brand span{display:none}}
 
 /* Neutral device mockup swatches */
 .frame-card-preview--tablet-dark,.frame-card-preview--tablet-light{width:36px;height:27px;border:4px solid #303744;border-radius:5px}

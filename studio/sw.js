@@ -2,7 +2,7 @@
 'use strict';
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = 'snappress-shell:' + SCOPE + ':';
-const CACHE = CACHE_PREFIX + 'v2.2.1-beta.2';
+const CACHE = CACHE_PREFIX + 'v2.2.1-beta.3';
 const ASSETS = [
   './','./index.html','./manifest.webmanifest','./assets/favicon.svg','./assets/icon-192.png','./assets/icon-512.png',
   './styles/tokens.css','./styles/layout.css','./styles/components.css','./styles/extras.css','./styles/composition.css','./styles/creative-assets.css',
