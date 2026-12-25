@@ -1,5 +1,5 @@
 /**
- * SnapPress v2.2.1-beta.3 — js/app.js
+ * SnapPress v2.2.1-beta.4 — js/app.js
  * App bootstrapper, drag-and-drop, clipboard paste, procedural sample screenshot,
  * export/copy/ZIP handlers, and non-intrusive Buy Me a Coffee tip banner.
  */
@@ -9,7 +9,6 @@
   var SP = (window.SP = window.SP || {});
 
   var BUY_ME_A_COFFEE_URL = 'https://buymeacoffee.com/sarveshrasal';
-  var TIP_DISMISSED_SESSION_KEY = 'snappress_tip_dismissed';
 
   var dragDepth = 0;
   var importRunning = false;
@@ -285,25 +284,15 @@
     }, 'image/png');
   }
 
-  function maybeShowTipBanner(savedBytes) {
-    try {
-      if (sessionStorage.getItem(TIP_DISMISSED_SESSION_KEY) === '1') return;
-    } catch (_) {}
-
-    var count = SP.State.incrementExportCount(1);
-    if (count % 3 !== 0) return;
-
-    var msg = savedBytes > 1024
-      ? 'SnapPress just saved you ' + SP.Optimizer.formatBytes(savedBytes) + ' locally. Enjoying the free tool?'
-      : 'Enjoying SnapPress? Keep it free and fast with a coffee.';
-
-    notify(msg, 'info', {
-      duration: 9000,
-      linkHref: BUY_ME_A_COFFEE_URL,
-      linkLabel: 'Buy me a coffee',
-      onDismiss: function () {
-        try { sessionStorage.setItem(TIP_DISMISSED_SESSION_KEY, '1'); } catch (_) {}
-      }
+  // Every completed export action gets one non-blocking notification. Keep its
+  // original result (including warnings) and add the optional support CTA.
+  // Dismissing a toast affects only that toast, not subsequent exports.
+  function notifyCompletedExport(message,type,savedBytes) {
+    var savings = savedBytes > 1024 ? ' · Saved '+SP.Optimizer.formatBytes(savedBytes)+' locally.' : '';
+    notify(message+savings+' · Help keep SnapPress free.',type,{
+      duration:9000,
+      linkHref:BUY_ME_A_COFFEE_URL,
+      linkLabel:'Buy me a coffee'
     });
   }
 
@@ -359,8 +348,7 @@
       SP.UI.setProgress(100,true);
       var filename=SP.Optimizer.formatFilename('composition.png',settings.optimize.filenamePattern,result.ext,1);
       triggerDownload(result.blob,filename);
-      notify('Downloaded '+filename+(result.fallback?' · '+result.actualFormat.toUpperCase()+' fallback':'')+(result.targetMet===false?' · size target not reached':''),result.targetMet===false?'warning':'success');
-      maybeShowTipBanner(0);
+      notifyCompletedExport('Downloaded '+filename+(result.fallback?' · '+result.actualFormat.toUpperCase()+' fallback':'')+(result.targetMet===false?' · size target not reached':''),result.targetMet===false?'warning':'success',0);
     }catch(err){notify(errorMessage(err,'Composition export failed'),isAbort(err)?'info':'error');}
     finally{exportController=null;SP.UI.setProgress(0,false);setExportBusy(false);}
   }
@@ -378,7 +366,7 @@
       png.catch(function(){});
       await navigator.clipboard.write([new window.ClipboardItem({'image/png':png})]);
       SP.Optimizer.throwIfAborted(signal);
-      notify('Copied composition as PNG','success');maybeShowTipBanner(0);
+      notifyCompletedExport('Copied composition as PNG','success',0);
     }catch(err){var cancelled=isAbort(err);if(exportController)exportController.abort();notify(cancelled?'Copy cancelled.':(err.message||'Clipboard copy failed. Try Download.'),'warning');}
     finally{exportController=null;setExportBusy(false);}
   }
@@ -400,7 +388,7 @@
       var saved=Math.max(0,active.originalSize-active.outputSize);
       var result=active.outputResult||{};
       var details=(result.fallback?' · '+result.actualFormat.toUpperCase()+' fallback':'')+(result.targetMet===false?' · target size not reached':'');
-      notify('Downloaded '+filename+details,result.targetMet===false?'warning':'success');maybeShowTipBanner(saved);
+      notifyCompletedExport('Downloaded '+filename+details,result.targetMet===false?'warning':'success',saved);
     } catch(err){notify(errorMessage(err,'Download failed'),isAbort(err)?'info':'error');}
     finally{exportController=null;SP.UI.setProgress(0,false);setExportBusy(false);}
   }
@@ -419,7 +407,7 @@
       pngPromise.catch(function(){}); // Clipboard APIs may reject before consuming the pending blob.
       await navigator.clipboard.write([new window.ClipboardItem({'image/png':pngPromise})]);
       if(signal.aborted)throw new DOMException('Export cancelled','AbortError');
-      notify('Copied output as PNG to clipboard','success');maybeShowTipBanner(0);
+      notifyCompletedExport('Copied output as PNG to clipboard','success',0);
     }catch(err){notify(isAbort(err)?'Copy cancelled.':'Clipboard copy failed. Try Download or use a localhost/HTTPS copy of SnapPress.','warning');}
     finally{exportController=null;setExportBusy(false);}
   }
@@ -441,8 +429,7 @@
       var saved=completed.reduce(function(total,it){return total+Math.max(0,(it.originalSize||0)-(it.outputSize||0));},0);
       var skipped=queue.length-completed.length;
       var misses=completed.filter(function(it){return it.outputResult&&it.outputResult.targetMet===false;}).length;
-      notify('Exported '+completed.length+' '+(completed.length===1?'image':'images')+' as ZIP'+(skipped?' · '+skipped+' failed':'')+(misses?' · '+misses+' missed size target':''),skipped||misses?'warning':'success');
-      maybeShowTipBanner(saved);
+      notifyCompletedExport('Exported '+completed.length+' '+(completed.length===1?'image':'images')+' as ZIP'+(skipped?' · '+skipped+' failed':'')+(misses?' · '+misses+' missed size target':''),skipped||misses?'warning':'success',saved);
     }catch(err){notify(errorMessage(err,'ZIP export failed'),isAbort(err)?'info':'error');}
     finally{exportController=null;SP.UI.setProgress(0,false);setExportBusy(false);}
   }
@@ -456,7 +443,7 @@
       var blob=SP.Projects.create(state);
       triggerDownload(blob,'snappress-project-'+new Date().toISOString().slice(0,10)+'.snappress');
       setWorkspaceDirty(false);
-      notify('Project download started. Keep the .snappress file to restore your work.','success');
+      notifyCompletedExport('Project download started. Keep the .snappress file to restore your work.','success',0);
     }catch(err){notify(err.message||'Project save failed','error');}
   }
 
