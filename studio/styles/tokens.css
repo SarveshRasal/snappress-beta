@@ -1,0 +1,72 @@
+/* SnapPress Studio — color and type tokens */
+:root {
+  color-scheme: light;
+  --bg-app:#f6f7f8;
+  --bg-surface:#fff;
+  --bg-surface-translucent:rgba(255,255,255,.96);
+  --bg-subtle:#f0f1f4;
+  --bg-hover:#e9ebef;
+  --border:#cbd0d8;
+  --border-subtle:#e4e7eb;
+  --text-primary:#191b24;
+  --text-secondary:#596170;
+  --text-on-accent:#fff;
+  --accent:#3455df;
+  --accent-hover:#2844c8;
+  --accent-soft:rgba(52,85,223,.10);
+  --success:#087653;
+  --success-soft:#e2f4eb;
+  --warning:#a65c0b;
+  --warning-soft:#fff1db;
+  --danger:#c63144;
+  --danger-soft:#fff0f2;
+  --coffee:#ffdb77;
+  --coffee-text:#5c440a;
+  --stage-bg:#edeff2;
+  --dot-grid-color:#c6ccd6;
+  --checker-a:#fff;
+  --checker-b:#d7dbe0;
+  --shadow-sm:0 1px 2px rgba(13,21,41,.08);
+  --shadow-md:0 5px 20px rgba(13,21,41,.10);
+  --shadow-lg:0 21px 56px rgba(15,23,42,.19);
+  --font-sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular",Menlo,Monaco,Consolas,monospace;
+  --font-normal:400;--font-medium:500;--font-semibold:600;--font-bold:700;
+  --text-xs:12px;--text-sm:13px;--text-base:14px;--text-md:16px;--text-lg:20px;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;
+  --radius-xs:4px;--radius-sm:6px;--radius-md:9px;--radius-lg:14px;--radius-xl:20px;--radius-full:999px;
+  --topbar-height:60px;--inspector-width:338px;--queue-height:112px;
+  --z-stage-ui:10;--z-sticky:20;--z-topbar:30;--z-overlay:40;--z-toast:50;
+  --duration-fast:120ms;--duration-base:180ms;--ease-out:cubic-bezier(.2,.8,.2,1)
+}
+[data-theme="dark"] {
+  color-scheme:dark;
+  --bg-app:#15171c;
+  --bg-surface:#202228;
+  --bg-surface-translucent:rgba(32,34,40,.96);
+  --bg-subtle:#292c34;
+  --bg-hover:#323641;
+  --border:#515661;
+  --border-subtle:#343840;
+  --text-primary:#f2f3f6;
+  --text-secondary:#aab1bf;
+  --text-on-accent:#fff;
+  --accent:#4c68e4;
+  --accent-hover:#4564e8;
+  --accent-soft:rgba(88,116,241,.17);
+  --success:#74d9af;
+  --success-soft:#223d34;
+  --warning:#ffd08b;
+  --warning-soft:#4d3c24;
+  --danger:#ff9da9;
+  --danger-soft:#482c34;
+  --coffee:#554528;
+  --coffee-text:#f5d78e;
+  --stage-bg:#191b21;
+  --dot-grid-color:#313540;
+  --checker-a:#30333b;
+  --checker-b:#252830;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.15);
+  --shadow-md:0 6px 20px rgba(0,0,0,.27);
+  --shadow-lg:0 22px 58px rgba(0,0,0,.35)
+}

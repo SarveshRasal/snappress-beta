@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnapPress — Make screenshots worth sharing</title>
+  <meta name="description" content="A private, browser-based screenshot studio. Style screenshots, build compositions, annotate and optimize images without uploading your files. Free public beta.">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SnapPress — Make screenshots worth sharing">
+  <meta property="og:description" content="Style, compose, annotate and optimize screenshots locally in your browser. Free public beta.">
+  
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SnapPress, Make screenshots worth sharing. Illustrative sample dashboard on a colored background.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles/landing.css">
+  <script defer src="./js/presets.js"></script>
+  <script defer src="./js/renderer.js"></script>
+  <script defer src="./js/landing.js"></script>
+  <link rel="canonical" href="https://sarveshrasal.github.io/snappress-beta/">
+  <meta property="og:url" content="https://sarveshrasal.github.io/snappress-beta/">
+  <meta property="og:image" content="https://sarveshrasal.github.io/snappress-beta/assets/share-card.png">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="wordmark" href="./" aria-label="SnapPress home"><img src="./assets/favicon.svg" width="34" height="34" alt=""><span>SnapPress</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#workflows">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="./help.html">Help</a>
+      </nav>
+      <a href="./studio/" class="button button-small button-dark">Open studio <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="hero page-container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="status-label"><span class="status-dot" aria-hidden="true"></span> Version 2.2 · Public beta</p>
+        <h1 id="hero-title">Make screenshots <span>worth sharing.</span></h1>
+        <p class="hero-description">Turn everyday screenshots into beautiful visuals. Style, annotate, compose and optimize in one private, browser-based studio.</p>
+        <div class="hero-actions">
+          <a href="./studio/" class="button button-primary">Start creating <span aria-hidden="true">↗</span></a>
+          <a href="#live-demo" class="button button-secondary">Try an example</a>
+        </div>
+        <ul class="core-benefits" aria-label="Product benefits">
+          <li><span aria-hidden="true">✓</span> Free</li>
+          <li><span aria-hidden="true">✓</span> No account</li>
+          <li><span aria-hidden="true">✓</span> No file uploads</li>
+        </ul>
+      </div>
+      <figure class="hero-preview" id="live-demo" aria-labelledby="preview-title">
+        <div class="preview-shell">
+          <div class="preview-toolbar">
+            <span id="preview-title" class="preview-title"><img src="./assets/favicon.svg" width="23" height="23" alt=""> Sample preview</span>
+            <div class="demo-toggle" id="demo-toggle" role="group" aria-label="Image comparison" hidden>
+              <button type="button" data-view="original" aria-pressed="false">Original</button>
+              <button type="button" data-view="styled" aria-pressed="true">Styled</button>
+            </div>
+          </div>
+          <div class="preview-artboard">
+            <div class="preview-fallback" id="preview-fallback">
+              <div class="preview-window">
+                <div class="window-chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+                <img id="demo-source" src="./assets/demo-dashboard.png" width="1280" height="800" alt="Illustrative sample dashboard with a fictional activity chart and workspace metrics.">
+              </div>
+            </div>
+            <canvas id="demo-canvas" role="img" aria-label="Styled sample dashboard" width="1280" height="800" hidden></canvas>
+          </div>
+          <div class="preview-controls" id="demo-controls" hidden>
+            <span>Try a background</span>
+            <div class="swatch-list" role="group" aria-label="Background choices">
+              <button class="swatch swatch-aurora" type="button" data-style="aurora" aria-pressed="true" title="Aurora"><span>Aurora</span></button>
+              <button class="swatch swatch-ocean" type="button" data-style="ocean" aria-pressed="false" title="Ocean"><span>Ocean</span></button>
+              <button class="swatch swatch-sunset" type="button" data-style="sunset" aria-pressed="false" title="Sunset"><span>Sunset</span></button>
+              <button class="swatch swatch-midnight" type="button" data-style="midnight" aria-pressed="false" title="Midnight"><span>Midnight</span></button>
+            </div>
+            <span class="preview-format">Preview · 1280 × 800</span>
+          </div>
+          <p id="demo-status" class="sr-only" aria-live="polite"></p>
+        </div>
+        <figcaption id="demo-caption">Illustrative sample dashboard; fictional data only.</figcaption>
+      </figure>
+    </section>
+
+    <section class="workflow-section" id="workflows" aria-labelledby="workflow-title">
+      <div class="page-container">
+        <div class="section-heading">
+          <h2 id="workflow-title">One studio. Three ways to create.</h2>
+          <p>Go from a raw capture to finished artwork without switching tools.</p>
+        </div>
+        <div class="workflow-grid">
+          <article class="workflow-card">
+            <div class="workflow-visual beauty-visual" aria-hidden="true">
+              <div class="beauty-frame"><div class="mini-chrome"><i></i><i></i><i></i></div><img src="./assets/demo-dashboard.png" width="1280" height="800" alt="" loading="lazy"></div>
+              <div class="mini-palette"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="workflow-body">
+              <h3>Beautify</h3>
+              <p>Give screenshots a finished look with curated backgrounds, device frames, shadows, rounded corners and annotations.</p>
+              <ul class="workflow-points"><li>Backdrop and frame presets</li><li>Spotlights, magnifiers and redaction</li></ul>
+            </div>
+          </article>
+          <article class="workflow-card">
+            <div class="workflow-visual compose-visual" aria-hidden="true">
+              <div class="composition-poster">
+                <span class="poster-title">Build something<br>worth showing.</span>
+                <img class="poster-shot" src="./assets/demo-dashboard.png" width="1280" height="800" alt="" loading="lazy">
+                <div class="poster-bars"><i></i><i></i><i></i></div>
+                <div class="poster-shape"></div>
+              </div>
+              <div class="layer-legend"><span class="layer-icon">T</span><span>Text layer</span><span class="layer-eye">●</span></div>
+            </div>
+            <div class="workflow-body">
+              <h3>Compose</h3>
+              <p>Arrange screenshots, logos, editable text, shapes and graphics on a shared canvas. Start from a template or an empty artboard.</p>
+              <ul class="workflow-points"><li>Layer groups and smart guides</li><li>Design templates and saved brand kits</li></ul>
+            </div>
+          </article>
+          <article class="workflow-card">
+            <div class="workflow-visual optimize-visual" aria-hidden="true">
+              <div class="format-demo">
+                <div class="format-header"><span>Export image</span><span class="export-glyph">↧</span></div>
+                <div class="format-preview"><img src="./assets/demo-dashboard.png" width="1280" height="800" alt="" loading="lazy"></div>
+                <div class="format-row"><span>PNG</span><span class="format-selected">WebP</span><span>JPEG</span><span>AVIF</span></div>
+                <div class="quality-row"><span>Quality</span><span class="quality-track"><i></i></span></div>
+              </div>
+            </div>
+            <div class="workflow-body">
+              <h3>Optimize</h3>
+              <p>Resize and compress images for the web. Compare results, choose a supported format, and download a complete batch as a ZIP.</p>
+              <ul class="workflow-points"><li>PNG, JPEG, WebP and supported AVIF</li><li>Best-effort size targets and batch exports</li></ul>
+            </div>
+          </article>
+        </div>
+        <p class="workflow-caption">Workflow illustrations use the same synthetic sample dashboard.</p>
+      </div>
+    </section>
+
+    <section class="privacy-section page-container" id="privacy" aria-labelledby="privacy-title">
+      <div class="privacy-panel">
+        <div class="privacy-main">
+          <div class="privacy-emblem" aria-hidden="true"><span class="privacy-lock"></span></div>
+          <h2 id="privacy-title">Your screenshots.<br>Your device.</h2>
+          <p>Creative work involves sensitive content. SnapPress processes your images in the browser instead of sending them to a server.</p>
+          <a href="./privacy.html" class="text-link">Read the privacy notice <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="privacy-details">
+          <article><h3>No file uploads</h3><p>Import local files or paste from your clipboard. Rendering, image editing and exports run on your device.</p></article>
+          <article><h3>Works offline</h3><p>After the editor is successfully cached on a supported browser, core editing and export tools work without a connection.</p></article>
+          <article><h3>Editable project files</h3><p>Save your work as a local SnapPress project and reopen it later. Projects include original source images, so share flattened, reviewed exports when needed.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section page-container" aria-labelledby="faq-title">
+      <div class="faq-heading"><h2 id="faq-title">Good to know.</h2><p>Questions before you start? Visit our <a href="./help.html">help guide</a> for more.</p></div>
+      <div class="faq-list">
+        <details><summary>Do I need an account or an installation?</summary><p>No. Open the editor and get started. Supported browsers may also offer an install option once you visit the studio.</p></details>
+        <details><summary>Can I use SnapPress on a phone or tablet?</summary><p>The layout adapts to smaller screens, but complex compositions are easier on a computer. Image decoding, clipboard access, output formats and memory limits depend on your browser and device.</p></details>
+        <details><summary>Which file formats can I export?</summary><p>PNG, JPEG and WebP, plus AVIF when your browser supports its encoder. SnapPress checks encoder availability and falls back to an available format when needed.</p></details>
+        <details><summary>What happens to my work when I close the editor?</summary><p>Download your exported images and save a project file to preserve editable layers. Browser-local presets and brand kits are not a replacement for a saved project.</p></details>
+      </div>
+    </section>
+
+    <section class="final-cta page-container" aria-labelledby="cta-title">
+      <div class="cta-panel">
+        <div><h2 id="cta-title">Your next screenshot deserves a little polish.</h2><p>Bring your first image into SnapPress and make it your own.</p></div>
+        <a href="./studio/" class="button button-white">Open SnapPress <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-shell">
+      <div><a class="wordmark" href="./" aria-label="SnapPress home"><img src="./assets/favicon.svg" width="31" height="31" alt=""><span>SnapPress</span></a><p>Screenshot &amp; creative studio · Public beta</p></div>
+      <nav aria-label="Footer navigation"><a href="./studio/">Editor</a><a href="./help.html">Help &amp; feedback</a><a href="./privacy.html">Privacy</a><a href="./release-notes.html">Release notes</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

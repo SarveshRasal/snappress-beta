@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Help &amp; quick start — SnapPress</title>
+  <meta name="description" content="Learn how to beautify, compose, annotate, optimize and export images locally in SnapPress. Find keyboard shortcuts and beta troubleshooting tips.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles/public-docs.css">
+  <link rel="canonical" href="https://sarveshrasal.github.io/snappress-beta/help.html">
+  <meta property="og:url" content="https://sarveshrasal.github.io/snappress-beta/help.html">
+  <meta property="og:image" content="https://sarveshrasal.github.io/snappress-beta/assets/share-card.png">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to help</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="34" height="34"><span>SnapPress</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./help.html" aria-current="page">Help</a><a href="./privacy.html">Privacy</a><a href="./release-notes.html">Release notes</a><a class="primary-link" href="./studio/">Open editor <span aria-hidden="true">&nbsp;↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="doc-shell" id="main">
+    <div class="doc-intro">
+      <p class="eyebrow">Studio 2.2 · Public beta</p>
+      <h1>Make your first design.</h1>
+      <p class="intro-text">From a quick screenshot cleanup to an editable composition. Here's how to get started, save your work, and get unstuck.</p>
+    </div>
+    <div class="doc-layout">
+      <nav class="contents" aria-label="On this page"><p class="contents-title">On this page</p>
+        <ul><li><a href="#quick-start">Quick start</a></li><li><a href="#modes">Editor modes</a></li><li><a href="#editing">Editing &amp; redaction</a></li><li><a href="#export">Export &amp; save</a></li><li><a href="#shortcuts">Keyboard shortcuts</a></li><li><a href="#compatibility">Browser &amp; limits</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#feedback">Beta feedback</a></li></ul>
+      </nav>
+      <article class="doc-article">
+        <section class="doc-section" id="quick-start">
+          <h2>Quick start</h2>
+          <ol>
+            <li><strong>Open the editor.</strong> Select Choose images, drag in a supported image, or paste a screenshot. Try a sample works without importing anything.</li>
+            <li><strong>Make it yours.</strong> Start in Beautify to choose a background, frame and canvas size. Switch to Compose for text, graphics or several screenshots together.</li>
+            <li><strong>Protect sensitive details.</strong> Crop or use an opaque Redact mark where needed. Check all visible layers and the finished image before sharing.</li>
+            <li><strong>Export.</strong> Use Download or Copy for the active output; use Export all ZIP in Beautify or Optimize for queued images.</li>
+            <li><strong>Save for later.</strong> Choose Save project when you want a portable, editable .snappress file. Treat this file as private if it contains private originals.</li>
+          </ol>
+          <p>Want a blank canvas instead of a screenshot? Switch straight to Compose and insert editable text or shapes.</p>
+        </section>
+        <section class="doc-section" id="modes">
+          <h2>Three ways to work</h2>
+          <div class="mode-grid">
+            <div class="mode-card"><h3>Beautify</h3><p>Style a single screenshot with presets, backgrounds, device frames, padding, corners and shadows.</p></div>
+            <div class="mode-card"><h3>Compose</h3><p>Build an artboard from multiple images, text, graphics and shapes. Start from a blank canvas or a design.</p></div>
+            <div class="mode-card"><h3>Optimize</h3><p>Convert, resize or compress the active image or the queue. Compare the source to the result.</p></div>
+          </div>
+          <h3>Compose and reusable designs</h3>
+          <ul>
+            <li>Use + Image or All images to insert sources. Select a layer to change its appearance or transform.</li>
+            <li>Use Shift + click or the Multi-select control to select several layers. Group, align, distribute, reorder, hide, lock or duplicate them as needed.</li>
+            <li>Open Designs for six starting templates. Select a vacant screenshot slot, choose a source and use Fill selected screenshot slot. Importing images with a vacant slot keeps them in Sources until inserted.</li>
+            <li>Save a custom design or create a brand kit for reusable colors and fonts. Saved design templates don't contain original images; editable words, shapes and geometry do remain.</li>
+          </ul>
+          <p>Removing a layer is separate from removing its source. If a source is missing, restore it using Undo when available or remove its layers before saving/exporting.</p>
+        </section>
+        <section class="doc-section" id="editing">
+          <h2>Editing and redaction</h2>
+          <p>In Beautify, use Crop, Box, Arrow, Text, Highlight, Pen, Spotlight, Magnify or Redact over the screenshot. Select / edit allows you to move, resize or delete existing marks. Each source keeps its own annotations and crop, including when used in Compose or Optimize.</p>
+          <div class="callout warning"><strong>Use Redact for secrets.</strong><p>A highlight, spotlight, blur-like effect, a frame or a hidden layer should not be treated as a redaction. Review the flattened export at full size, including any duplicate or magnified views. A saved editable project may still contain the covered pixels and metadata.</p></div>
+          <p>Style undo/redo, annotation undo/redo and composition undo/redo are separate. Use the controls for the action you want to undo.</p>
+        </section>
+        <section class="doc-section" id="export">
+          <h2>Export and save</h2>
+          <dl class="terms">
+            <dt>PNG</dt><dd>Lossless image; choose it for text-heavy interfaces or when transparency is important.</dd>
+            <dt>JPEG</dt><dd>Lossy; useful for photos or opaque images. Transparency is filled using your chosen background.</dd>
+            <dt>WebP / AVIF</dt><dd>Compressed formats. Availability depends on browser encoders; SnapPress reports and names the actual fallback format when needed.</dd>
+            <dt>Copy</dt><dd>Places the rendered output on the clipboard as a PNG when image-write permission and browser support are available.</dd>
+            <dt>Batch ZIP</dt><dd>Downloads the queue in Beautify or Optimize as a ZIP of unique filenames. Compose exports one finished canvas.</dd>
+            <dt>Project (.snappress)</dt><dd>Preserves editable sources, layer information and settings. Studio 2.2 opens project formats v1, v2 and v3; new saves use v3.</dd>
+          </dl>
+          <div class="callout"><strong>Save before closing or updating.</strong><p>The working image queue and canvas are not automatically saved as a project. Saving a design template preserves reusable layout and native design content, not your image originals or the current complete project.</p></div>
+          <p>Size targets are best effort, not guaranteed. Try a lower quality, smaller dimensions or another format if the target cannot be reached. Inspect the final file to confirm its appearance and actual size.</p>
+        </section>
+        <section class="doc-section" id="shortcuts">
+          <h2>Keyboard shortcuts</h2>
+          <p>Use <kbd>⌘</kbd> on macOS; use <kbd>Ctrl</kbd> on Windows or Linux. Editing shortcuts are ignored while you're typing into form fields.</p>
+          <dl class="shortcut-list">
+            <div class="shortcut-row"><dt><kbd>⌘ / Ctrl</kbd><kbd>V</kbd></dt><dd>Paste screenshot</dd></div>
+            <div class="shortcut-row"><dt><kbd>⌘ / Ctrl</kbd><kbd>C</kbd></dt><dd>Copy active output as PNG</dd></div>
+            <div class="shortcut-row"><dt><kbd>⌘ / Ctrl</kbd><kbd>S</kbd></dt><dd>Download active output (not editable project)</dd></div>
+            <div class="shortcut-row"><dt><kbd>⌘ / Ctrl</kbd><kbd>Enter</kbd></dt><dd>Quick export: current image/composition or batch ZIP</dd></div>
+            <div class="shortcut-row"><dt><kbd>⌘ / Ctrl</kbd><kbd>Z</kbd> / <kbd>Shift</kbd><kbd>Z</kbd></dt><dd>Undo / redo style or composition edit</dd></div>
+            <div class="shortcut-row"><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>Beautify, Optimize, Compose</dd></div>
+            <div class="shortcut-row"><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Optimize: move comparison divider</dd></div>
+            <div class="shortcut-row"><dt><kbd>Shift</kbd> + click</dt><dd>Compose: toggle a layer in the selection</dd></div>
+            <div class="shortcut-row"><dt><kbd>⌘ / Ctrl</kbd><kbd>A</kbd> or <kbd>D</kbd></dt><dd>Compose: select all visible unlocked layers or duplicate selection</dd></div>
+            <div class="shortcut-row"><dt><kbd>⌘ / Ctrl</kbd><kbd>G</kbd> / <kbd>Shift</kbd><kbd>G</kbd></dt><dd>Compose: group / ungroup selection</dd></div>
+            <div class="shortcut-row"><dt><kbd>Delete</kbd> / <kbd>Backspace</kbd></dt><dd>Remove selected editable layers or mark; otherwise, remove active image</dd></div>
+            <div class="shortcut-row"><dt><kbd>Arrows</kbd><kbd>Enter</kbd><kbd>Esc</kbd></dt><dd>Focused annotation canvas: move, start/finish mark, cancel</dd></div>
+          </dl>
+        </section>
+        <section class="doc-section" id="compatibility">
+          <h2>Browser support and limits</h2>
+          <p>SnapPress targets modern desktop and mobile browsers with Canvas, file decoding and image encoding capabilities. Current Chrome, Safari, Firefox and Edge are useful starting points, but this beta has not yet been verified on every browser and device combination. Clipboard and install capabilities differ; HTTPS or localhost is recommended for them.</p>
+          <dl class="terms">
+            <dt>Image input</dt><dd>PNG, JPEG, WebP, GIF, BMP, AVIF where decodable; up to 128 MiB and 64 megapixels per image. Animated imports export a static first frame.</dd>
+            <dt>Raster export</dt><dd>Up to 4096 pixels on the longest edge and 16 megapixels, subject to browser constraints.</dd>
+            <dt>Composition</dt><dd>Up to 60 layers. Larger, heavily tilted or densely annotated designs can take longer to render.</dd>
+            <dt>Workspace</dt><dd>Up to 160 megapixels of decoded sources (80 megapixels when the browser reports a lower-memory device). Export and clear smaller batches if needed.</dd>
+            <dt>Editable project</dt><dd>Up to 150 images and a 512 MiB container limit. Annotation count and header size are also bounded.</dd>
+          </dl>
+          <p class="small-print">These are app safety caps, not guaranteed device capacities. Actual available memory or decoder support may be more restrictive.</p>
+          <h3>Offline and installation</h3>
+          <p>Once the editor has loaded on HTTPS and the service worker has successfully cached its app shell, supported browsers can reopen the editor offline. If your browser offers Install, you can install it as an app. A cache eviction, private mode or first visit may require internet access. The public help pages may not be cached with the editor.</p>
+        </section>
+        <section class="doc-section" id="troubleshooting">
+          <h2>If something isn't working</h2>
+          <details><summary>My browser won't paste or copy an image.</summary><p>Clipboard APIs depend on the browser, origin and permissions. Open the HTTPS version or use localhost, allow clipboard access if prompted, and retry. Use Choose images or Download instead if image clipboard access isn't available.</p></details>
+          <details><summary>A file won't open, or the workspace is full.</summary><p>Confirm the format is supported by your browser and the file opens normally elsewhere. Try a smaller source or export and clear other queued images. Corrupt or oversized inputs may be rejected rather than rendered.</p></details>
+          <details><summary>My output doesn't match the requested file format or size.</summary><p>Some browsers cannot encode WebP or AVIF. Check the actual format shown after export; SnapPress uses that format's file extension. Set a less demanding size target or reduce the dimensions/quality when using lossy output.</p></details>
+          <details><summary>My saved template has empty image slots.</summary><p>That's intentional. Templates store design-only content, not originals. Import/select a source, select the vacant slot and use Fill selected screenshot slot in Designs. For the entire original project, use Save project.</p></details>
+          <details><summary>I can't open or save a project.</summary><p>Confirm the project came from SnapPress and is within the format and file-size limits. Restore missing source references or remove affected layers before saving. Projects made with unsupported future versions or corrupt files may not open.</p></details>
+          <details><summary>A saved design, brand kit or theme disappeared.</summary><p>Settings are browser-local, not synced across devices. Private browsing, denied storage access, changing site origin or clearing website data may prevent them from being retained. Save a project separately to keep editable images and layouts.</p></details>
+          <details><summary>I can't install the editor, or an update is not loading.</summary><p>Install only appears when a supported browser offers the installation capability. For updates, save your project first and reload the editor after the service worker update. If cache data is cleared, visit online once to restore offline access.</p></details>
+          <details><summary>How do I remove all my local data?</summary><p>Clear the image queue and close or reload the editor. Remove saved designs, brand kits and custom presets through their controls, or clear site data in your browser's settings. Clearing site data also removes cached app files and browser-stored preferences; it may affect other sites served from the same origin. Downloaded files must be deleted separately.</p></details>
+        </section>
+        <section class="doc-section" id="feedback">
+          <h2>Help improve the beta</h2>
+          <p>If you find a problem, first try reproducing it with the built-in sample or a non-sensitive stand-in. Copy the template below, fill it in manually, and email it to <a href="mailto:everythingmeandtheworld@gmail.com?subject=SnapPress%20Studio%202.2%20beta%20feedback">everythingmeandtheworld@gmail.com</a>.</p>
+          <label class="report-field" for="report-template">Beta feedback template</label>
+          <textarea id="report-template" rows="12" spellcheck="false">SnapPress Studio 2.2 public beta
+Browser / version:
+Operating system / device:
+Editor mode: Beautify / Compose / Optimize
+Problem (or suggestion):
+Steps to reproduce:
+Expected result:
+Actual result:
+Any visible error message (remove private details):
+Does it happen with the built-in sample? Yes / No</textarea>
+          <p class="small-print">Select the text above and copy it, then paste it into an email. Clicking the email link opens your mail app; nothing is sent automatically. Nothing entered here is submitted or collected by SnapPress. Please do not include private screenshots, editable projects, credentials, personal data, private filenames or clipboard contents.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><p>SnapPress · Studio 2.2 public beta</p><nav class="footer-nav" aria-label="Footer navigation"><a href="./">Home</a><a href="./studio/">Editor</a><a href="./privacy.html">Privacy</a><a href="./release-notes.html">Release notes</a></nav></div></footer>
+</body>
+</html>

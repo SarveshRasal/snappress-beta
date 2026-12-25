@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Privacy — SnapPress</title>
+  <meta name="description" content="Understand how SnapPress handles imported images, editable projects, browser-local preferences, offline caching and external support links.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles/public-docs.css">
+  <link rel="canonical" href="https://sarveshrasal.github.io/snappress-beta/privacy.html">
+  <meta property="og:url" content="https://sarveshrasal.github.io/snappress-beta/privacy.html">
+  <meta property="og:image" content="https://sarveshrasal.github.io/snappress-beta/assets/share-card.png">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to privacy information</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="34" height="34"><span>SnapPress</span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="./help.html">Help</a><a href="./privacy.html" aria-current="page">Privacy</a><a href="./release-notes.html">Release notes</a><a class="primary-link" href="./studio/">Open editor <span aria-hidden="true">&nbsp;↗</span></a></nav>
+  </div></header>
+  <main class="doc-shell" id="main">
+    <div class="doc-intro"><p class="eyebrow">Studio 2.2 · Public beta</p><h1>Your work stays with you.</h1><p class="intro-text">A practical privacy notice for the beta: what the editor processes, what the browser stores, and what you should know before sharing your work.</p></div>
+    <div class="doc-layout">
+      <nav class="contents" aria-label="On this page"><p class="contents-title">On this page</p><ul><li><a href="#processing">Local processing</a></li><li><a href="#files">Your files</a></li><li><a href="#storage">Browser storage</a></li><li><a href="#clipboard">Clipboard</a></li><li><a href="#network">Network &amp; hosting</a></li><li><a href="#control">Your controls</a></li><li><a href="#feedback">Questions &amp; feedback</a></li></ul></nav>
+      <article class="doc-article">
+        <section class="doc-section" id="processing"><h2>On-device processing</h2>
+          <p>SnapPress is a client-side editor. The beta uses your browser's own image decoding, Canvas rendering and local encoding APIs for screenshot styling, composition, annotation, cropping and compression. The application does not include an image-upload service, cloud workspace, account system, advertising or analytics instrumentation.</p>
+          <p>When you import an image or select a background file, it is read by the editor on your device for the operation you requested. The app does not send those image bytes, project content or annotation text to a rendering server.</p>
+          <p>These statements describe the SnapPress application as built for Studio 2.2. Settings, hosting, browser extensions and other software on your device may have their own behavior.</p>
+        </section>
+        <section class="doc-section" id="files"><h2>Originals, exports and projects</h2>
+          <dl class="terms">
+            <dt>Imported originals</dt><dd>Remain on your device. A working copy, decoded image and thumbnails may remain in the tab's memory while editing, including briefly for undo.</dd>
+            <dt>Flattened exports</dt><dd>PNG, WebP, JPEG and supported AVIF are newly rendered images. Original EXIF, GPS and camera metadata are not copied into the new raster. An output filename can still include part of your original filename.</dd>
+            <dt>Editable .snappress files</dt><dd>May include every queued image's original bytes and metadata, the selected local background file, filenames, layer geometry, words, marks and other settings. These are portable files you choose to save.</dd>
+            <dt>ZIP downloads</dt><dd>Contain freshly rendered individual exports. Check their image content and filenames before sharing.</dd>
+          </dl>
+          <div class="callout warning"><strong>Redaction and editable projects are different.</strong><p>A .snappress project can retain private original data even if the image appears cropped, redacted, hidden or covered by another layer. Do not share the editable project when concealment is required. Use opaque Redact marks, check the entire flattened output, and share only the intended flattened image or ZIP of verified images.</p></div>
+          <p>SnapPress does not automatically recognize sensitive information in the current beta. You decide what to remove or cover; inspect all occurrences, duplicate layers, magnified areas, filenames and finished exports before sharing.</p>
+        </section>
+        <section class="doc-section" id="storage"><h2>Storage on your browser</h2>
+          <p>Small preferences and explicitly saved local designs are stored by the browser for this site. There is no server-side syncing or account recovery.</p>
+          <ul>
+            <li><strong>Theme and custom style presets:</strong> Your choices, including any text fields you save in a preset, persist when local storage is available.</li>
+            <li><strong>Design templates:</strong> Native layout, layer geometry, colors, editable words and related design properties are kept locally. Template records omit original image bytes, filenames, thumbnails, image IDs and frame titles.</li>
+            <li><strong>Brand kits:</strong> Saved names, palettes and font choices are kept locally.</li>
+            <li><strong>Export counter and tip dismissal:</strong> A local export count determines when to display the optional support reminder; a session flag records whether you dismissed it. The counter is not transmitted to an analytics service by the editor.</li>
+            <li><strong>Offline app shell:</strong> On supported browsers, the service worker caches the editor's own HTML, scripts, styles and icons for offline use. Original files, image exports and editable project content are not part of this app-shell cache.</li>
+          </ul>
+          <p>Saved settings may not persist if local storage is blocked, cleared, full, or isolated by private browsing. Browser storage is scoped to your site origin (protocol, hostname and port); other project sites under the same GitHub Pages hostname may share that origin. The live queue and editing workspace are not automatically persisted as a project.</p>
+        </section>
+        <section class="doc-section" id="clipboard"><h2>Clipboard and downloads</h2>
+          <p>When you paste through the editor or use Paste image, SnapPress uses the provided clipboard image data where available. Copy attempts to write the rendered image as PNG to your device clipboard. The browser controls whether image clipboard access is supported and whether permissions are needed.</p>
+          <p>Clipboard content and locally downloaded files may be accessible to your device, other authorized apps or any operating-system sharing/sync services you have enabled. Downloads remain outside SnapPress until you remove them yourself.</p>
+        </section>
+        <section class="doc-section" id="network"><h2>Network access, hosting and external links</h2>
+          <p>Your browser requests SnapPress's static web pages and assets from GitHub Pages. The host may log your IP address and handle ordinary web-request information, such as request headers, when serving the site. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a> for its own data handling practices. These infrastructure requests are separate from image processing.</p>
+          <p>The app bundles its editor code and assets locally rather than requesting external rendering or compression services. A supported service worker may request updated app files when online. The editor generally needs an initial successful online load before offline use.</p>
+          <p>The optional Buy Me a Coffee link points to an external support service. If you follow it, that service receives requests and handles any information you choose to provide under its own practices. Supporting the project is not required to use SnapPress.</p>
+          <p>Use the browser controls for permissions and network access. Offline behavior and cache availability vary by browser and device.</p>
+        </section>
+        <section class="doc-section" id="control"><h2>What you can control</h2>
+          <ul>
+            <li>Choose which files and clipboard images you import and which designs you download or share.</li>
+            <li>Review flattened output before publishing and keep editable projects private when they contain originals.</li>
+            <li>Remove images from the queue, close the editor, and delete local project/export files when they are no longer needed.</li>
+            <li>Delete saved designs, brand kits or presets using the editor controls. Clear the site's storage using your browser settings to remove its stored preferences and cached app shell. This may also clear data for other apps served from the same origin.</li>
+            <li>Manage clipboard permissions and installed web apps in your browser or device settings.</li>
+          </ul>
+          <p>Closing a tab or clearing site data is not a guarantee of secure erasure from the operating system, downloads, backups or other apps. If you are working with especially sensitive content, follow your own organization or device data-handling requirements.</p>
+        </section>
+        <section class="doc-section" id="feedback"><h2>Privacy questions &amp; beta feedback</h2>
+          <p>Use the <a href="./help.html#feedback">beta feedback instructions</a> or email <a href="mailto:everythingmeandtheworld@gmail.com?subject=SnapPress%20beta%20privacy%20question">everythingmeandtheworld@gmail.com</a>. No feedback form submits information on this site. If you choose to send an email, your email address and message will be available to the recipient and handled by the email services involved. Please don't include private screenshots, project files, secrets or personal information in a report.</p>
+          <p class="small-print">Notice applies to the Studio 2.2 public beta. For the release scope and limitations, see <a href="./release-notes.html">release notes</a>.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><p>SnapPress · Studio 2.2 public beta</p><nav class="footer-nav" aria-label="Footer navigation"><a href="./">Home</a><a href="./studio/">Editor</a><a href="./help.html">Help</a><a href="./release-notes.html">Release notes</a></nav></div></footer>
+</body>
+</html>

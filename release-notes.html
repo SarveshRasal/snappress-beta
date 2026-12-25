@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Studio 2.2 beta release notes — SnapPress</title>
+  <meta name="description" content="What's new in SnapPress Studio 2.2 public beta: universal layers, creative designs, local brand kits and editing and export improvements.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles/public-docs.css">
+  <link rel="canonical" href="https://sarveshrasal.github.io/snappress-beta/release-notes.html">
+  <meta property="og:url" content="https://sarveshrasal.github.io/snappress-beta/release-notes.html">
+  <meta property="og:image" content="https://sarveshrasal.github.io/snappress-beta/assets/share-card.png">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to release notes</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="34" height="34"><span>SnapPress</span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="./help.html">Help</a><a href="./privacy.html">Privacy</a><a href="./release-notes.html" aria-current="page">Release notes</a><a class="primary-link" href="./studio/">Open editor <span aria-hidden="true">&nbsp;↗</span></a></nav>
+  </div></header>
+  <main class="doc-shell" id="main">
+    <div class="doc-intro"><p class="eyebrow">Release notes</p><h1>Studio 2.2</h1><p class="intro-text">Public beta · A creative studio for screenshots, images and ideas. All editing and rendering happen inside your browser.</p></div>
+    <div class="doc-layout">
+      <nav class="contents" aria-label="On this page"><p class="contents-title">On this page</p><ul><li><a href="#highlights">What's new</a></li><li><a href="#included">Included workflows</a></li><li><a href="#projects">Projects and upgrades</a></li><li><a href="#limits">Beta limits</a></li><li><a href="#feedback">Feedback</a></li></ul></nav>
+      <article class="doc-article">
+        <section class="doc-section" id="highlights"><h2>What's new in 2.2</h2>
+          <h3>Universal composition layers</h3>
+          <p>Arrange screenshots, photos, native text, editable shapes and original geometric symbols on a single artboard. Build a design without importing screenshots, or combine multiple sources.</p>
+          <ul><li>Group and ungroup multiple layers, align edges and centers, distribute spacing and use smart snapping while moving.</li><li>Use independent perspective tilt, rotation, size, position, opacity, shadow, corner radius, visibility and locking.</li><li>Choose phone, tablet and laptop frames alongside framed-window, browser, border and bare image styles.</li></ul>
+          <h3>Reusable designs</h3>
+          <p>Choose from six starting designs, fill editable image slots, save your own design-only templates and build local brand palettes and font preferences.</p>
+          <h3>Portable projects</h3>
+          <p>Save a mixed-layer composition or a native design without image sources. Image-layer references, source edits and composition properties are saved together in the version 3 .snappress manifest.</p>
+        </section>
+        <section class="doc-section" id="included"><h2>Included workflows</h2>
+          <p>Studio 2.2 includes the existing screenshot and export toolset:</p>
+          <ul><li>Screenshot beautification with presets, local and gradient backgrounds, custom frames, dimensions and optional watermarks.</li><li>Non-destructive source crop and annotation tools, including opaque redaction, spotlight and magnification.</li><li>Raw or beautified image optimization, before/after comparison, browser-supported image encoders, best-effort file-size targets, clipboard output and batch ZIP export.</li><li>Composition exports as single rendered images; image layers inherit the referenced source's crop and annotations before applying their own transforms.</li></ul>
+          <p>For the complete workflow, see the <a href="./help.html">quick-start guide and keyboard shortcuts</a>.</p>
+        </section>
+        <section class="doc-section" id="projects"><h2>Projects and upgrading</h2>
+          <p>This build can open version 1 and version 2 project manifests. New saves use version 3 with universal layers. Older builds may not understand the new project format; retain your original project file before saving a new version.</p>
+          <p>Custom design templates and brand kits are stored in the current browser. Moving to another browser, using a different site origin, or clearing site data does not automatically transfer them.</p>
+          <div class="callout warning"><strong>Save before you reload.</strong><p>An open editing session is not automatically saved. Save an editable project before upgrading or reloading, and do not share a project containing confidential originals. See <a href="./privacy.html">the privacy notice</a> for the distinction between a project and an export.</p></div>
+        </section>
+        <section class="doc-section"><h2>Beta release candidate · 2.2.1-beta.1</h2><ul><li>Refined first-run experience, public help and feedback pages, and readable mobile toolbar layout.</li><li>Added a browser-dependent unsaved-work warning; editable projects still require a manual download.</li><li>Improved filename handling, invalid-format fallback, large-canvas batch memory usage, project resize restoration and isolated offline app-shell caching.</li></ul></section>
+        <section class="doc-section" id="limits"><h2>Beta limitations</h2>
+          <ul><li>Image decoding, native encoders, clipboard permissions and PWA installation vary by browser. SnapPress is targeting modern supported browsers; comprehensive real-device and cross-browser validation is not yet complete.</li><li>Input and workspace size, output dimensions and composition layer counts are capped for safety. Large projects can still exceed a given device's available memory.</li><li>Groups are single-level; available fonts come from your device. Templates contain design content but not original source images or shared Beautify backdrop settings.</li><li>Animated GIFs and other animated images are intended for static first-frame output. The editor does not currently offer motion or AI-assisted sensitive-information detection.</li><li>File-size targets are estimates and may not be met with a particular image, encoder or required quality.</li></ul>
+          <p>Read <a href="./help.html#compatibility">supported input/output limits</a> and <a href="./help.html#troubleshooting">troubleshooting</a> before using the beta for important work.</p>
+        </section>
+        <section class="doc-section" id="feedback"><h2>Feedback makes this better</h2><p>Found an issue? Reproduce it using the included sample or a non-sensitive substitute and prepare a <a href="./help.html#feedback">beta feedback report</a>. Send your report to <a href="mailto:everythingmeandtheworld@gmail.com?subject=SnapPress%20Studio%202.2%20beta%20feedback">everythingmeandtheworld@gmail.com</a>. There's no submission or tracking service embedded in the editor.</p><a href="./studio/" class="primary-link">Open SnapPress</a></section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><p>SnapPress · Studio 2.2 public beta</p><nav class="footer-nav" aria-label="Footer navigation"><a href="./">Home</a><a href="./studio/">Editor</a><a href="./help.html">Help</a><a href="./privacy.html">Privacy</a></nav></div></footer>
+</body>
+</html>

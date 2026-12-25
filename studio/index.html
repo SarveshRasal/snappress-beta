@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Tjzt01LgvkrCJ+DZikM66scmkNh5Y5rzBfMNU33C+7g='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapPress Studio — Public Beta</title>
+  <meta name="description" content="Beautify, compose, annotate and optimize images with editable text, graphics and layers — entirely on your device.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SnapPress Studio — Public Beta">
+  <meta property="og:description" content="Turn screenshots into polished, ready-to-share visuals. No account or uploads.">
+  
+  <meta name="theme-color" content="#15171c">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('snappress_theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/extras.css">
+  <link rel="stylesheet" href="styles/composition.css">
+  <link rel="stylesheet" href="styles/creative-assets.css">
+  <link rel="canonical" href="https://sarveshrasal.github.io/snappress-beta/studio/">
+  <meta property="og:url" content="https://sarveshrasal.github.io/snappress-beta/studio/">
+  <meta property="og:image" content="https://sarveshrasal.github.io/snappress-beta/assets/share-card.png">
+</head>
+<body>
+  <noscript><div class="script-required" role="alert">SnapPress processes images locally using JavaScript. Enable JavaScript to use the editor. <a href="../help.html">Read the guide</a>.</div></noscript>
+  <a href="#main-stage" class="skip-link">Skip to canvas</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="../" target="_blank" rel="noopener noreferrer" class="brand" aria-label="SnapPress website (opens in a new tab)">
+          <img src="assets/favicon.svg" alt="" width="29" height="29">
+          <span>SnapPress</span>
+        </a>
+        <span class="header-divider"></span>
+        <div class="project-actions" aria-label="Project">
+          <button type="button" class="btn btn-ghost compact-btn" id="btn-open-project" aria-label="Open SnapPress project" title="Open SnapPress project">
+            <span class="button-symbol" aria-hidden="true">▱</span><span class="desktop-label">Open</span>
+          </button>
+          <button type="button" class="btn btn-ghost compact-btn" id="btn-save-project" aria-label="Save SnapPress project" title="Save SnapPress project">
+            <span class="button-symbol" aria-hidden="true">⇩</span><span class="desktop-label">Save project</span>
+          </button>
+        </div>
+      </div>
+      <div class="topbar-center">
+        <div class="segmented mode-switch" role="tablist" aria-label="Editor mode">
+          <button type="button" id="mode-beautify" class="segmented-btn is-active" role="tab" aria-selected="true" aria-controls="inspector-beautify" data-mode="beautify">Beautify</button>
+          <button type="button" id="mode-compose" class="segmented-btn" role="tab" aria-selected="false" tabindex="-1" aria-controls="inspector-compose" data-mode="compose">Compose</button>
+          <button type="button" id="mode-optimize" class="segmented-btn" role="tab" aria-selected="false" tabindex="-1" aria-controls="inspector-optimize" data-mode="optimize">Optimize</button>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="privacy-badge" title="Your images are processed on this device. No uploads."><span class="privacy-badge-dot" aria-hidden="true"></span><span class="privacy-badge-label">On-device</span></span>
+        <button type="button" id="btn-install" class="btn btn-sm" hidden>Install</button>
+        <button type="button" id="btn-help" class="btn btn-ghost btn-icon" aria-label="Help and keyboard shortcuts" title="Help and keyboard shortcuts">?</button>
+        <button type="button" id="theme-toggle" class="btn btn-ghost btn-icon" aria-label="Toggle dark and light theme" aria-pressed="false" title="Toggle theme">
+          <span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <a href="https://buymeacoffee.com/sarveshrasal" target="_blank" rel="noopener noreferrer" class="coffee-pill" aria-label="Support SnapPress on Buy Me a Coffee"><span aria-hidden="true">☕</span><span class="coffee-label-full">Support</span></a>
+      </div>
+    </header>
+
+    <main id="main-stage" class="stage" tabindex="-1" aria-label="Image preview and drop zone">
+      <section id="dropzone" class="dropzone" aria-label="Upload screenshots">
+        <div class="empty-art" aria-hidden="true">
+          <div class="empty-art-frame">
+            <div class="empty-art-app"><div class="empty-art-bar"><i></i><i></i><i></i></div>
+              <div class="empty-art-inner"><div class="empty-art-sidebar"><i></i><i></i><i></i><i></i></div><div class="empty-art-content"><i></i><i></i><div class="empty-art-chart"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div></div>
+            </div>
+          </div>
+          <span class="empty-art-floater">✦</span>
+        </div>
+        <h1 class="dropzone-title">Make screenshots worth sharing.</h1>
+        <p class="dropzone-subtitle">Drop, paste or choose an image to beautify it. Start a blank design to create with text, shapes and graphics. All editing happens on this device.</p>
+        <div class="dropzone-actions">
+          <button type="button" id="btn-choose-files" class="btn btn-primary">+ Choose images</button>
+          <button type="button" id="btn-paste-image" class="btn">Paste image</button>
+          <button type="button" id="btn-sample-screenshot" class="btn">Try a sample</button>
+          <button type="button" id="btn-start-compose" class="btn btn-ghost">Start blank design</button>
+        </div>
+        <p class="dropzone-hint"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>V</kbd> to paste · PNG, JPEG, WebP, GIF, BMP, AVIF</p>
+        <div class="first-run-links"><a href="../help.html" target="_blank" rel="noopener noreferrer">Quick start</a><span aria-hidden="true">·</span><a href="../privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a><span aria-hidden="true">·</span><a href="../release-notes.html" target="_blank" rel="noopener noreferrer">Public beta</a></div>
+      </section>
+
+      <section id="preview-wrapper" class="preview-wrapper" aria-label="Active image preview" hidden>
+        <header class="stage-header">
+          <div class="active-document">
+            <span id="stage-filename" class="stage-filename"></span>
+            <div id="stage-pill" class="stage-pill" aria-live="polite"></div>
+          </div>
+          <div class="stage-header-actions">
+            <button type="button" id="btn-undo" class="btn btn-ghost btn-sm" title="Undo style (Cmd/Ctrl+Z)" disabled>↶ <span>Undo</span></button>
+            <button type="button" id="btn-redo" class="btn btn-ghost btn-sm" title="Redo style (Shift+Cmd/Ctrl+Z)" disabled>↷ <span>Redo</span></button>
+            <button type="button" id="btn-reset" class="btn btn-ghost btn-sm" title="Reset style">Reset</button>
+            <button type="button" id="btn-remove-active" class="btn btn-danger-ghost btn-sm" title="Remove active image">Remove</button>
+          </div>
+        </header>
+
+        <div class="annotation-bar" id="annotation-bar">
+          <div id="annotation-tools" class="annotation-tools" role="toolbar" aria-label="Screenshot editing tools">
+            <button type="button" class="tool-btn is-active" data-tool="select" aria-pressed="true" title="Select or edit annotation">↖ <span>Select / edit</span></button>
+            <button type="button" class="tool-btn" data-tool="crop" aria-pressed="false" title="Crop screenshot">◩ <span>Crop</span></button>
+            <button type="button" class="tool-btn" data-tool="rect" aria-pressed="false" title="Rectangle outline">▢ <span>Box</span></button>
+            <button type="button" class="tool-btn" data-tool="arrow" aria-pressed="false" title="Arrow">↗ <span>Arrow</span></button>
+            <button type="button" class="tool-btn" data-tool="text" aria-pressed="false" title="Text annotation">T <span>Text</span></button>
+            <button type="button" class="tool-btn" data-tool="highlight" aria-pressed="false" title="Highlight">▧ <span>Highlight</span></button>
+            <button type="button" class="tool-btn" data-tool="pen" aria-pressed="false" title="Freehand pen">✎ <span>Pen</span></button>
+            <button type="button" class="tool-btn" data-tool="spotlight" aria-pressed="false" title="Spotlight area">◉ <span>Spotlight</span></button>
+            <button type="button" class="tool-btn" data-tool="magnify" aria-pressed="false" title="Magnify details">⌕ <span>Magnify</span></button>
+            <button type="button" class="tool-btn" data-tool="redact" aria-pressed="false" title="Opaque redaction">■ <span>Redact</span></button>
+          </div>
+          <div class="annotation-settings" role="group" aria-label="Annotation settings">
+            <label class="annotation-color-label" title="Annotation color"><span class="sr-only">Annotation color</span><input type="color" id="annotation-color" class="color-input" value="#F43F5E"></label>
+            <label class="annotation-width-label" title="Stroke width"><span class="sr-only">Stroke width</span><input type="number" id="annotation-width" min="1" max="100" step="1" value="6" class="annotation-number"></label>
+            <input type="text" id="annotation-text" class="text-input annotation-text-input" placeholder="Annotation text" maxlength="200" aria-label="Annotation text">
+            <label id="annotation-effect-label" hidden title="Effect strength"><span class="sr-only">Effect strength</span><input type="number" id="annotation-effect" class="annotation-number" min="1.5" max="4" step=".5" value="2" aria-label="Effect strength"></label>
+            <span class="toolbar-divider" aria-hidden="true"></span>
+            <button type="button" id="annotation-delete" class="tool-btn" disabled title="Delete selected mark" aria-label="Delete selected mark">Delete mark</button>
+            <button type="button" id="annotation-undo" class="tool-btn" title="Undo screenshot edit" aria-label="Undo screenshot edit">↶</button>
+            <button type="button" id="annotation-redo" class="tool-btn" title="Redo screenshot edit" aria-label="Redo screenshot edit">↷</button>
+            <button type="button" id="annotation-reset-crop" class="tool-btn" title="Reset crop">Reset crop</button>
+            <button type="button" id="annotation-clear" class="tool-btn" title="Clear annotations">Clear marks</button>
+          </div>
+          <p id="annotation-selection" class="sr-only" aria-live="polite"></p>
+          <p id="annotation-instructions" class="annotation-instructions" aria-live="polite">Select a tool to annotate or crop this image.</p>
+        </div>
+
+        <div id="compose-toolbar" class="compose-toolbar" hidden role="toolbar" aria-label="Composition tools">
+          <div class="compose-tool-group" role="group" aria-label="Add image layers">
+            <button id="compose-add-active" type="button" class="btn btn-sm" title="Insert the selected image source">+ Image</button>
+            <button id="compose-add-all" type="button" class="btn btn-sm" title="Insert all unused image sources">All images</button>
+          </div>
+          <div class="compose-tool-group compose-insert" role="group" aria-label="Insert design elements">
+            <button id="compose-add-text" type="button" class="btn btn-sm btn-primary"><span aria-hidden="true">T</span> Text</button>
+            <select id="compose-add-shape" class="select-input compose-insert-select" aria-label="Insert shape">
+              <option value="">+ Shape</option>
+              <option value="rectangle">Rectangle</option><option value="ellipse">Ellipse</option>
+              <option value="triangle">Triangle</option><option value="diamond">Diamond</option>
+              <option value="line">Line</option><option value="arrow">Arrow</option>
+            </select>
+            <select id="compose-add-graphic" class="select-input compose-insert-select" aria-label="Insert graphic">
+              <option value="">+ Graphic</option>
+              <option value="star">Star</option><option value="check">Check</option><option value="sparkles">Sparkles</option>
+              <option value="heart">Heart</option><option value="bolt">Bolt</option><option value="grid">Grid</option>
+              <option value="arrow-up-right">Diagonal arrow</option>
+            </select>
+          </div>
+          <div class="compose-tool-group compose-selection-tools" role="group" aria-label="Selection behavior">
+            <label class="compose-snap"><input type="checkbox" id="compose-snap" checked> Smart snap</label>
+            <label class="compose-snap"><input type="checkbox" id="compose-multi-select"> Multi-select</label>
+          </div>
+          <span id="compose-stage-selection" class="compose-selection-label" aria-live="polite"></span>
+        </div>
+        <div id="canvas-viewport" class="canvas-viewport">
+          <div id="canvas-surface" class="canvas-surface canvas-checker">
+            <canvas id="preview-canvas" aria-label="Processed screenshot preview"></canvas>
+            <div id="compose-artboard" class="compose-artboard" hidden>
+              <canvas id="compose-canvas" aria-label="Composition preview"></canvas>
+              <canvas id="compose-overlay" tabindex="0" role="application" aria-label="Composition editing canvas. Choose layers with click, Shift-click or multi-select; drag to move, drag corner handles to resize, arrow keys to nudge." aria-describedby="compose-canvas-help"></canvas>
+              <div id="compose-empty" class="compose-empty" hidden>
+                <strong>Your composition starts here.</strong>
+                <p>Add text, a shape, a graphic or an image to start designing.</p>
+                <div class="compose-empty-actions">
+                  <button type="button" id="compose-empty-text" class="btn btn-primary">Add text</button>
+                  <button type="button" id="compose-import-source" class="btn">Choose images</button>
+                </div>
+              </div>
+            </div>
+            <div id="split-view" class="split-view" hidden>
+              <canvas id="split-after-canvas" class="split-view-after" aria-label="Optimized image"></canvas>
+              <div class="split-view-before"><canvas id="split-before-canvas" aria-label="Comparison source"></canvas></div>
+              <span class="split-tag split-tag-left" id="split-before-label">Source</span>
+              <span class="split-tag split-tag-right" id="split-after-label">Optimized</span>
+              <div class="split-view-handle" aria-hidden="true"><span class="split-view-knob">↔</span></div>
+              <input type="range" id="split-range-input" class="split-view-input" min="0" max="100" value="50" aria-label="Before and after comparison position">
+            </div>
+          </div>
+        </div>
+
+        <p id="compose-canvas-help" class="sr-only">Select a visible layer in the artboard or Layers panel. Shift-click or enable multi-select to select several layers. Alt-click selects one member of a group. Drag to move, drag single-layer corners to resize, use arrow keys to nudge, or Shift plus arrow keys for larger moves. Hold Alt while dragging to bypass smart snapping. Command or Control + A selects all, G groups, Shift + G ungroups and D duplicates.</p>
+        <div id="stage-toolbar" class="stage-toolbar" role="toolbar" aria-label="Canvas controls">
+          <div id="split-quick-actions" class="split-quick-actions" hidden role="group" aria-label="Comparison positions">
+            <button type="button" class="split-quick-btn" data-split="100" aria-pressed="false">Before</button>
+            <button type="button" class="split-quick-btn is-active" data-split="50" aria-pressed="true">Split</button>
+            <button type="button" class="split-quick-btn" data-split="0" aria-pressed="false">After</button>
+          </div>
+          <span id="split-divider" class="toolbar-divider" hidden></span>
+          <button type="button" id="btn-zoom-out" class="btn btn-ghost btn-sm" aria-label="Zoom out">−</button>
+          <button type="button" id="btn-zoom-fit" class="btn btn-ghost btn-sm" aria-label="Fit to stage">Fit</button>
+          <button type="button" id="btn-zoom-100" class="btn btn-ghost btn-sm" aria-label="Actual size 100%">100%</button>
+          <button type="button" id="btn-zoom-in" class="btn btn-ghost btn-sm" aria-label="Zoom in">+</button>
+        </div>
+      </section>
+    </main>
+
+    <aside class="inspector" aria-label="Inspector controls">
+      <div class="inspector-heading">
+        <div><h2 id="inspector-title">Design</h2><p id="inspector-description">Style your screenshot.</p></div>
+        <span id="inspector-mode-icon" aria-hidden="true">✦</span>
+      </div>
+      <div id="design-tabs" class="design-tabs" role="tablist" aria-label="Beautify settings">
+        <button id="design-style" type="button" role="tab" aria-selected="true" aria-controls="design-panel-style" data-design="style">Style</button>
+        <button id="design-canvas" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="design-panel-canvas" data-design="canvas">Canvas</button>
+        <button id="design-finish" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="design-panel-finish" data-design="finish">Finish</button>
+      </div>
+      <div id="compose-tabs" class="design-tabs" role="tablist" aria-label="Composition settings" hidden>
+        <button id="compose-tab-layers" type="button" role="tab" aria-selected="true" aria-controls="compose-panel-layers" data-compose-tab="layers">Layers</button>
+        <button id="compose-tab-canvas" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="compose-panel-canvas" data-compose-tab="canvas">Canvas</button>
+        <button id="compose-tab-designs" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="compose-panel-designs" data-compose-tab="designs">Designs</button>
+        <button id="compose-tab-export" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="compose-panel-export" data-compose-tab="export">Export</button>
+      </div>
+      <div class="inspector-scroll">
+        <div id="inspector-beautify" role="tabpanel" aria-labelledby="mode-beautify"></div>
+        <div id="inspector-compose" role="tabpanel" aria-labelledby="mode-compose" hidden></div>
+        <div id="inspector-optimize" role="tabpanel" aria-labelledby="mode-optimize" hidden></div>
+      </div>
+      <div class="inspector-footer">
+        <div id="export-summary" class="export-summary" aria-live="polite">No image loaded</div>
+        <div id="progress-track" class="progress-track" role="progressbar" aria-label="Operation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div id="progress-fill" class="progress-fill"></div></div>
+        <button id="btn-cancel-export" type="button" class="btn btn-sm btn-danger-ghost" hidden>Cancel export</button>
+        <div class="export-actions">
+          <button type="button" id="btn-copy" class="btn" disabled>Copy PNG</button>
+          <button type="button" id="btn-download" class="btn btn-primary" disabled>Download PNG</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="queue-tray" aria-label="Image sources and batch queue">
+      <div class="queue-left"><div class="queue-heading"><strong id="queue-title">Images</strong><span id="queue-count" class="queue-count" aria-live="polite">0 items</span></div><button type="button" id="btn-queue-add" class="btn btn-sm">+ Add</button></div>
+      <div class="queue-scroll"><ul id="queue-list" class="queue-list" aria-label="Queued images"></ul><p id="queue-empty" class="queue-empty">Your images will appear here.</p></div>
+      <div class="queue-right"><button type="button" id="btn-clear-queue" class="btn btn-ghost btn-sm" disabled>Clear</button><button type="button" id="btn-export-zip" class="btn btn-sm" disabled>Export all ZIP</button></div>
+    </section>
+  </div>
+  <div id="drag-overlay" class="drag-overlay" aria-hidden="true" hidden><div class="drag-overlay-card">Release to add images to SnapPress</div></div>
+  <input type="file" id="file-input" class="sr-only" multiple accept="image/*" aria-label="Choose image files" tabindex="-1">
+  <input type="file" id="project-input" class="sr-only" accept=".snappress,application/json" aria-label="Choose SnapPress project" tabindex="-1">
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false" role="status"></div>
+  <script src="vendor/jszip-loader.js"></script>
+  <script src="js/presets.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/optimizer.js"></script>
+  <script src="js/batch.js"></script>
+  <script src="js/composition.js"></script>
+  <script src="js/creative-assets.js"></script>
+  <script src="js/composition-ui.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/annotations.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
